@@ -131,7 +131,12 @@ body[data-view="graphic"] #viewGraphic.view{display:grid}
 body[data-view="ballot"] #viewBallot.view{display:block}
 body[data-view="poster"] #viewPoster.view{display:block}
 body[data-view="night"] #viewNight.view{display:block}
-.home-nav{position:fixed;top:16px;left:16px;z-index:50;box-shadow:0 8px 24px -8px rgba(0,0,0,.4)}
+.top-tabs{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:6px;padding:9px 14px;background:var(--panel);border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:thin}
+.top-tabs .tt-brand{display:flex;align-items:center;gap:7px;font-weight:700;font-size:14px;letter-spacing:-.01em;flex:none;padding-right:6px;margin-right:2px;border-right:1px solid var(--line);white-space:nowrap}
+.top-tabs .tt-brand svg{width:18px;height:18px;color:var(--accent);flex:none}
+.top-tabs .tt-btn{border:1px solid var(--line);background:var(--field);color:var(--ink);font-size:13px;font-weight:650;padding:7px 13px;border-radius:999px;cursor:pointer;white-space:nowrap;flex:none;transition:background .12s,color .12s,border-color .12s}
+.top-tabs .tt-btn:hover{border-color:var(--muted)}
+.top-tabs .tt-btn.active{background:var(--accent);color:var(--accent-ink);border-color:transparent}
 .tool-wrap{min-height:100vh;background:var(--bg)}
 .tool-top{display:flex;align-items:center;gap:12px;padding:16px 26px;border-bottom:1px solid var(--line);background:var(--panel);flex-wrap:wrap}
 .tool-top .back{flex:none}
@@ -384,6 +389,9 @@ dialog img{display:block;margin:12px 0;border-radius:4px;max-height:70vh;object-
 </style>
 </head>
 <body data-view="home">
+<nav class="top-tabs" id="topTabs">
+  <span class="tt-brand"><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="3" y="3" width="58" height="58" rx="16" fill="currentColor"/></svg>DESV</span>
+</nav>
 <div id="viewHome" class="view home">
   <div class="home-wrap">
     <div class="home-hero">
@@ -405,7 +413,6 @@ dialog img{display:block;margin:12px 0;border-radius:4px;max-height:70vh;object-
     <p class="home-foot">Drew's Election Sandbox Visualiser &middot; <a href="https://github.com/achhieng/desv" target="_blank" rel="noopener">github.com/achhieng/desv</a></p>
   </div>
 </div>
-<button class="btn home-nav" id="navHome" hidden>&larr; Home</button>
 <div class="app view" id="viewGraphic">
   <aside class="side">
     <div class="side-head">
@@ -5359,12 +5366,27 @@ function renderHomeGrid(){
     </button>`).join("");
 }
 renderHomeGrid();
+const TOP_TABS = [
+  { id: "home", title: "Home" },
+  { id: "graphic", title: "Visualiser" },
+  { id: "ballot", title: "Ballot" },
+  { id: "poster", title: "Posters" },
+  { id: "night", title: "Night" }
+];
+function renderTopTabs(){
+  $("#topTabs").insertAdjacentHTML("beforeend", TOP_TABS.map(t => `<button type="button" class="tt-btn" data-goto="${t.id}">${esc(t.title)}</button>`).join(""));
+  syncTopTabs();
+}
+function syncTopTabs(){
+  $$(".tt-btn", $("#topTabs")).forEach(b => b.classList.toggle("active", b.dataset.goto === document.body.dataset.view));
+}
+renderTopTabs();
 function homeSig(st){ return (st.title || "") + "|" + st.parties.map(p => `${p.abbr}:${p.seats}:${p.votes}:${p.bloc}`).join(","); }
 if (savedSession && homeSig(savedSession) !== homeSig(PRESETS.blank())) $("#homeContinue").hidden = false;
 $("#homeContinueBtn").addEventListener("click", () => goView("graphic"));
 function goView(v){
   document.body.dataset.view = v;
-  $("#navHome").hidden = v === "home";
+  syncTopTabs();
   window.scrollTo(0, 0);
   if (v === "graphic"){ updateMobileZoom(); schedule(); }
   else if (v === "ballot") renderBallotPreview();
@@ -5375,7 +5397,6 @@ document.addEventListener("click", e => {
   const g = e.target.closest("[data-goto]"); if (!g) return;
   goView(g.dataset.goto);
 });
-$("#navHome").addEventListener("click", () => goView("home"));
 
 /* ---------- Ballot paper designer ---------- */
 const BALLOT_STORE = "desv:ballot:v1";
