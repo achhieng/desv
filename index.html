@@ -116,6 +116,154 @@ details.sec>summary::after{content:"";width:8px;height:8px;border-right:2px soli
 details.sec[open]>summary::after{transform:rotate(-135deg)}
 .sec-body{padding:0 22px 20px;display:grid;gap:12px}
 
+.tab-bar{display:flex;flex-wrap:wrap;gap:6px;padding:12px 22px;border-bottom:1px solid var(--line);background:var(--panel)}
+.tab-bar.sticky{position:sticky;top:0;z-index:6}
+.tab-btn{border:1px solid var(--line);background:var(--field);color:var(--ink);font-size:12.5px;font-weight:650;padding:7px 12px;border-radius:999px;cursor:pointer;white-space:nowrap;transition:background .12s,color .12s,border-color .12s}
+.tab-btn:hover{border-color:var(--muted)}
+.tab-btn.active{background:var(--accent);color:var(--accent-ink);border-color:transparent}
+.sec-body.tab-panel{display:none;padding:18px 22px 22px;margin:0}
+.sec-body.tab-panel.active{display:grid}
+
+/* ---------- View routing (Home / Graphic Maker / Ballot / Poster / Night) ---------- */
+.view{display:none}
+body[data-view="home"] #viewHome.view{display:block}
+body[data-view="graphic"] #viewGraphic.view{display:grid}
+body[data-view="ballot"] #viewBallot.view{display:block}
+body[data-view="poster"] #viewPoster.view{display:block}
+body[data-view="night"] #viewNight.view{display:block}
+.home-nav{position:fixed;top:16px;left:16px;z-index:50;box-shadow:0 8px 24px -8px rgba(0,0,0,.4)}
+.tool-wrap{min-height:100vh;background:var(--bg)}
+.tool-top{display:flex;align-items:center;gap:12px;padding:16px 26px;border-bottom:1px solid var(--line);background:var(--panel);flex-wrap:wrap}
+.tool-top .back{flex:none}
+.tool-top h2{margin:0;font-size:19px;letter-spacing:-.01em}
+.tool-top p{margin:2px 0 0;color:var(--muted);font-size:13px}
+.tool-top .spacer{flex:1}
+
+/* ---------- Home screen ---------- */
+.home-wrap{max-width:1000px;margin:0 auto;padding:68px 22px 60px;display:grid;gap:38px}
+.home-hero{text-align:center;display:grid;gap:14px;justify-items:center}
+.home-logo{width:64px;height:64px}
+.home-hero h1{margin:0;font-size:clamp(24px,4vw,36px);letter-spacing:-.02em;display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:center}
+.home-ver{font-size:12.5px;font-weight:800;background:var(--accent);color:var(--accent-ink);padding:4px 10px;border-radius:999px;letter-spacing:.03em}
+.home-tag{margin:0;color:var(--muted);max-width:58ch;font-size:16px}
+.home-continue{display:flex;align-items:center;justify-content:space-between;gap:16px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 20px}
+.home-continue p{margin:2px 0 0;color:var(--muted);font-size:13.5px}
+.home-continue[hidden]{display:none}
+.home-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.home-card{display:flex;flex-direction:column;gap:12px;align-items:flex-start;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px;cursor:pointer;font:inherit;color:inherit;transition:transform .12s,border-color .12s,box-shadow .12s;position:relative}
+.home-card:hover{border-color:var(--accent);transform:translateY(-2px);box-shadow:0 14px 30px -16px rgba(0,0,0,.3)}
+.home-card-ic{width:42px;height:42px;border-radius:11px;background:var(--field);display:flex;align-items:center;justify-content:center;color:var(--accent);flex:none}
+.home-card-ic svg{width:23px;height:23px}
+.home-card strong{display:block;font-size:15.5px;margin-bottom:3px}
+.home-card .home-desc{color:var(--muted);font-size:13px;line-height:1.4}
+.home-badge{position:absolute;top:14px;right:14px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--accent);background:var(--field);border-radius:999px;padding:3px 9px}
+.home-foot{text-align:center;color:var(--muted);font-size:13px;margin:0}
+.home-foot a{color:var(--muted)}
+@media (max-width:640px){ .home-wrap{padding:40px 16px 40px} }
+
+/* ---------- Ballot paper designer ---------- */
+.ballot-grid-wrap{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;background:#8a6a4a;background-image:linear-gradient(rgba(0,0,0,.08),rgba(0,0,0,.08));padding:26px;border-radius:8px}
+.ballot-sheet{background:#fff;color:#161616;width:340px;padding:20px 24px 24px;border:1px solid #cfd4da;position:relative;font-family:Arial,Helvetica,sans-serif;box-shadow:0 1px 2px rgba(0,0,0,.1),0 12px 30px -12px rgba(0,0,0,.35)}
+.ballot-sheet.grid-item{width:250px;padding:14px 16px 18px}
+.ballot-crestrow{display:flex;align-items:center;gap:9px;margin-bottom:8px}
+.ballot-crest{width:32px;height:32px;object-fit:contain;flex:none}
+.ballot-crest.placeholder{width:32px;height:32px;border-radius:50%;background:#eef1f4;border:1px solid #c7ccd3}
+.ballot-authority{font-size:11.5px;line-height:1.22;font-weight:700}
+.ballot-election{font-size:12px;font-weight:700;margin:5px 0 9px;padding-bottom:7px;border-bottom:3px solid var(--bc,#0033A0)}
+.ballot-district{font-size:20px;font-weight:800;margin:0 0 9px;letter-spacing:-.01em;line-height:1.1}
+.ballot-sheet.grid-item .ballot-district{font-size:17px}
+.ballot-papertitle{font-size:16px;font-weight:800;margin:0}
+.ballot-papersub{font-size:11.5px;margin:2px 0 11px;color:#333}
+.ballot-instructions{font-size:11.5px;font-weight:700;margin:0 0 13px;line-height:1.38}
+.ballot-instructions .sub{display:block;font-weight:400;font-style:italic;margin-top:2px;font-size:11px}
+.ballot-rows{display:grid;gap:8px}
+.ballot-row{display:flex;align-items:flex-start;gap:9px}
+.ballot-box{width:19px;height:19px;border:1.6px solid #111;flex:none;margin-top:2px}
+.ballot-box.circle{border-radius:50%}
+.ballot-num{width:19px;height:19px;border:1.6px solid #111;flex:none;margin-top:1px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:11.5px}
+.ballot-cand{display:flex;flex-direction:column;gap:1px;flex:1;min-width:0}
+.ballot-cand b{font-size:13px;text-transform:uppercase;letter-spacing:.01em}
+.ballot-cand .giv{font-weight:400;text-transform:none}
+.ballot-cand .ballot-partyname{font-size:11px;color:#333}
+.ballot-cand .ballot-partyname.ind{font-style:italic}
+.ballot-logo{width:24px;height:24px;object-fit:contain;flex:none;margin-top:1px}
+.ballot-footer{margin-top:15px;font-size:10px;color:#333;line-height:1.4}
+.ballot-sample{position:absolute;right:12px;bottom:10px;font-size:22px;font-weight:800;color:#b91c3c;transform:rotate(-9deg);opacity:.55;letter-spacing:.05em;pointer-events:none;border:3px solid #b91c3c;padding:0 9px;border-radius:4px}
+.ballot-mmp{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.ballot-mmp-col{padding:0 9px}
+.ballot-mmp-col:first-child{border-right:2px solid #111;padding-left:0}
+.ballot-mmp-head{font-size:10.5px;font-weight:800;text-align:center;background:#ececec;padding:6px 4px;margin:0 0 9px}
+.ballot-mmp-row{display:flex;align-items:center;gap:6px;padding:4px 0;border-bottom:1px solid #e2e2e2}
+.ballot-mmp-row:last-child{border-bottom:none}
+.ballot-dist-tabs{display:flex;flex-wrap:wrap;gap:6px}
+.cand-row{border:1px solid var(--line);border-left:5px solid var(--cc,#999);border-radius:9px;padding:9px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center;background:var(--field)}
+.cand-row .fields{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.cand-row .fields input{padding:6px 7px;font-size:12.5px}
+.cand-logo-up{width:34px;height:34px;border-radius:7px;background:var(--panel) center/contain no-repeat;border:1px solid var(--line);flex:none;cursor:pointer}
+.cand-moves{display:flex;flex-direction:column;gap:3px}
+
+/* ---------- Poster maker ---------- */
+.poster-attack{width:340px;aspect-ratio:3/4;background:#060606;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;position:relative;overflow:hidden;font-family:Arial,Helvetica,sans-serif;box-shadow:0 1px 2px rgba(0,0,0,.1),0 12px 30px -12px rgba(0,0,0,.35)}
+.poster-attack img.pbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.92}
+.poster-attack .shade{position:absolute;inset:0;background:linear-gradient(to top, rgba(0,0,0,.96) 16%, rgba(0,0,0,.08) 62%)}
+.poster-attack-body{position:relative;z-index:1;padding:22px 20px 16px}
+.poster-tag{display:inline-block;background:#f5d400;color:#000;font-weight:900;font-size:12.5px;padding:4px 10px;margin-bottom:9px;letter-spacing:.02em}
+.poster-attack h2{margin:0;font-size:22px;font-weight:900;line-height:1.14;text-transform:uppercase}
+.poster-attack h2 em{color:#f5d400;font-style:normal}
+.poster-auth{position:relative;z-index:1;font-size:8.5px;color:#bbb;padding:0 20px 13px}
+.poster-split{width:340px;aspect-ratio:3/4;display:grid;grid-template-rows:auto 1fr auto;font-family:Arial,Helvetica,sans-serif;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.1),0 12px 30px -12px rgba(0,0,0,.35)}
+.poster-split-heads{display:grid;grid-template-columns:1fr 1fr}
+.poster-split-head{padding:18px 12px 12px;text-align:center}
+.poster-split-head img{width:72px;height:72px;border-radius:50%;object-fit:cover;margin:0 auto 9px;display:block;border:3px solid rgba(255,255,255,.55)}
+.poster-split-head h3{margin:0;font-size:14.5px;font-weight:900;text-transform:uppercase;color:#fff}
+.poster-split-body{display:grid;grid-template-columns:1fr 1fr}
+.poster-split-col{padding:14px 14px 18px;display:grid;gap:9px;align-content:start}
+.poster-split-item{display:flex;gap:7px;align-items:flex-start;font-size:12px;font-weight:700;line-height:1.3;color:#fff}
+.poster-split-item .mark{flex:none;width:16px;font-weight:900}
+.poster-auth2{font-size:8.5px;text-align:center;padding:9px;color:rgba(255,255,255,.65);grid-column:1/-1}
+.poster-policy{width:340px;background:#fff;font-family:Arial,Helvetica,sans-serif;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.1),0 12px 30px -12px rgba(0,0,0,.35)}
+.poster-policy-top{display:grid;grid-template-columns:1fr 1fr}
+.poster-policy-top>div{width:100%;height:170px;object-fit:cover;display:flex;align-items:center;justify-content:center;background:#ddd;color:rgba(0,0,0,.35);font-size:12px}
+.poster-policy-top img{width:100%;height:170px;object-fit:cover;display:block}
+.poster-policy-logos{display:flex;gap:6px;padding:9px 12px}
+.poster-policy-logos .plside{display:flex;gap:6px;flex:1;justify-content:center;flex-wrap:wrap;align-items:center}
+.poster-policy-logos .plside:first-child{border-right:1px solid #ddd}
+.poster-policy-logos img{width:22px;height:22px;object-fit:contain}
+.poster-policy-bullets{display:grid;grid-template-columns:1fr 1fr;gap:0 14px;padding:12px 14px 18px;font-size:10.8px;line-height:1.32;color:#222}
+.poster-policy-bullets .col{display:grid;gap:8px;align-content:start}
+.poster-policy-bullets .col.right{text-align:right}
+.poster-quote{width:340px;background:#fff;font-family:Arial,Helvetica,sans-serif;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.1),0 12px 30px -12px rgba(0,0,0,.35)}
+.poster-quote-top{position:relative;height:210px;background:#222}
+.poster-quote-top img{width:100%;height:100%;object-fit:cover;display:block}
+.poster-quote-top .plogo{position:absolute;top:12px;right:12px;width:28px;height:28px;object-fit:contain}
+.poster-quote-top .pmark{position:absolute;left:14px;top:10px;font-size:38px;font-weight:900;color:#fff;line-height:1;opacity:.9}
+.poster-quote-bottom{padding:18px 16px 20px}
+.poster-quote-bottom h2{margin:0;font-size:18px;font-weight:900;line-height:1.2;color:#fff}
+.poster-quote-bottom p{margin:7px 0 0;font-size:11.5px;font-weight:600;color:#fff;opacity:.92}
+.pic-up{width:100%;aspect-ratio:3/2;border-radius:9px;background:var(--panel) center/cover no-repeat;border:1px dashed var(--line);cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:12.5px;text-align:center;padding:8px}
+.pic-up.round{aspect-ratio:1;border-radius:50%}
+
+/* ---------- Election night broadcast graphics ---------- */
+.night-screen{width:560px;aspect-ratio:16/9;background:#0b1830;position:relative;overflow:hidden;font-family:Arial,Helvetica,sans-serif;color:#fff;box-shadow:0 1px 2px rgba(0,0,0,.1),0 12px 30px -12px rgba(0,0,0,.35)}
+.night-topbar{position:absolute;top:14px;left:14px;right:14px;display:flex;align-items:center;gap:10px}
+.night-topbar .brand{background:#fff;color:#0b1830;font-weight:900;font-size:12px;padding:5px 9px;border-radius:3px;letter-spacing:.02em}
+.night-topbar .title{font-weight:800;font-size:14px;letter-spacing:.02em;text-transform:uppercase}
+.night-lower{position:absolute;left:0;right:0;bottom:0;display:grid}
+.night-tally{display:flex}
+.night-tally .cell{flex:1;background:#131f38;padding:6px 4px;text-align:center;border-right:1px solid rgba(255,255,255,.14)}
+.night-tally .cell b{display:block;font-size:10px;letter-spacing:.03em}
+.night-tally .cell span{display:block;font-size:16px;font-weight:800;font-variant-numeric:tabular-nums}
+.night-tally .cell.target{flex:0 0 76px;background:#1b2a4a}
+.night-banner{background:#c8102e;color:#fff;font-weight:900;font-size:17px;text-align:center;padding:9px 12px;text-transform:uppercase;letter-spacing:.01em}
+.night-ticker{display:flex;align-items:center;background:#fff;color:#111}
+.night-ticker .seat{background:#0b1830;color:#fff;font-weight:800;font-size:11px;padding:7px 12px;flex:0 0 auto;text-transform:uppercase}
+.night-ticker .mid{flex:1;padding:5px 10px;min-width:0}
+.night-ticker .mid .headline{font-weight:800;font-size:12px}
+.night-ticker .mid .sub{font-size:9.5px;color:#555}
+.night-ticker .result{flex:0 0 auto;padding:5px 12px;text-align:right}
+.night-ticker .result .pct{font-size:14px;font-weight:900;font-variant-numeric:tabular-nums}
+.night-ticker .result .tag{display:inline-block;font-size:9px;font-weight:800;padding:2px 6px;border-radius:3px;color:#fff;margin-bottom:2px}
+
 label.f{display:grid;gap:5px;font-size:13px;color:var(--muted);font-weight:500}
 .hint{font-size:12.5px;color:var(--muted);margin:-4px 0 0}
 input[type=text],input[type=number],select{width:100%;background:var(--field);border:1px solid var(--line);border-radius:7px;padding:8px 10px;color:var(--ink);min-width:0}
@@ -235,8 +383,30 @@ dialog img{display:block;margin:12px 0;border-radius:4px;max-height:70vh;object-
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
-<body>
-<div class="app">
+<body data-view="home">
+<div id="viewHome" class="view home">
+  <div class="home-wrap">
+    <div class="home-hero">
+      <svg class="home-logo" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect x="3" y="3" width="58" height="58" rx="16" fill="var(--accent)"/>
+        <rect x="14" y="36" width="9" height="16" rx="2" fill="var(--accent-ink)"/>
+        <rect x="27.5" y="28" width="9" height="24" rx="2" fill="var(--accent-ink)"/>
+        <rect x="41" y="18" width="9" height="34" rx="2" fill="var(--accent-ink)"/>
+        <path d="M15 16 L22.5 23.5 L38 8" stroke="var(--accent-ink)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      </svg>
+      <h1>Drew's Election Sandbox Visualiser <span class="home-ver" id="homeVer">v1.0</span></h1>
+      <p class="home-tag">A sandbox for election enthusiasts — build infoboxes, results tables and hemicycles, design ballot papers, make campaign posters, and put together election-night broadcast graphics.</p>
+    </div>
+    <div class="home-continue" id="homeContinue" hidden>
+      <div><strong>Continue your last graphic</strong><p>Pick up the election you were last editing in the Graphic Maker.</p></div>
+      <button class="btn primary" id="homeContinueBtn">Continue &rarr;</button>
+    </div>
+    <div class="home-grid" id="homeGrid"></div>
+    <p class="home-foot">Drew's Election Sandbox Visualiser &middot; <a href="https://github.com/achhieng/desv" target="_blank" rel="noopener">github.com/achhieng/desv</a></p>
+  </div>
+</div>
+<button class="btn home-nav" id="navHome" hidden>&larr; Home</button>
+<div class="app view" id="viewGraphic">
   <aside class="side">
     <div class="side-head">
       <h1>Drew's Election Sandbox Visualiser <span class="desv-tag">(DESV)</span></h1>
@@ -763,6 +933,271 @@ dialog img{display:block;margin:12px 0;border-radius:4px;max-height:70vh;object-
     </div>
   </section>
 </div>
+
+<div class="view" id="viewBallot">
+<div class="tool-wrap">
+  <div class="tool-top">
+    <button class="btn back" data-goto="home">&larr; Home</button>
+    <div><h2>Ballot Paper Designer</h2><p class="hint" style="margin:0">Printable ballot papers for preferential, first-past-the-post, or two-vote MMP systems.</p></div>
+    <div class="spacer"></div>
+    <button class="btn" id="ballotLoadParties">Load parties from graphic</button>
+    <button class="btn primary" id="ballotPng">Download PNG</button>
+  </div>
+  <div class="wiki" style="border-top:none">
+    <div class="wiki-grid">
+      <div class="wiki-editor" id="ballotEditor">
+        <details class="sec" open>
+          <summary>System &amp; header</summary>
+          <div class="sec-body">
+            <label class="f">Voting system
+              <select id="bSystem">
+                <option value="au-pref">Preferential (numbered boxes)</option>
+                <option value="au-grid">Preferential — multi-district grid</option>
+                <option value="fptp">First-past-the-post (single mark)</option>
+                <option value="mmp">Two-vote MMP (electorate + party)</option>
+              </select>
+            </label>
+            <label class="f">Electoral authority / commission<input type="text" id="bAuthority" placeholder="e.g. Victorian Electoral Commission"></label>
+            <div class="row2">
+              <div class="f"><span class="hint" style="margin:0">Authority crest / logo</span>
+                <div class="photo-row">
+                  <button class="cand-logo-up" id="bAuthorityLogoBtn" title="Upload crest"></button>
+                  <button class="btn small" id="bAuthorityLogoLib">Library</button>
+                  <button class="btn small danger" id="bAuthorityLogoDel">Remove</button>
+                </div>
+              </div>
+              <label class="f">Accent colour (header bar)<div class="color-field"><input type="color" id="bAccent"><input type="text" id="bAccentHex"></div></label>
+            </div>
+            <label class="f">Election name (shown in the header bar)<input type="text" id="bElectionName" placeholder="e.g. Victorian State Election 2026"></label>
+          </div>
+        </details>
+        <details class="sec">
+          <summary>Ballot details</summary>
+          <div class="sec-body">
+            <label class="f">Paper title<input type="text" id="bPaperTitle" placeholder="Ballot Paper"></label>
+            <label class="f">Subtitle<input type="text" id="bPaperSub" placeholder="Election of one member of the Legislative Assembly"></label>
+            <label class="f">Instructions<input type="text" id="bInstructions" placeholder="Number the boxes from 1 in the order of your choice."></label>
+            <label class="check"><input type="checkbox" id="bBilingual"> Add a second-language line</label>
+            <label class="f" id="bInstr2Wrap" hidden>Second-language instructions<input type="text" id="bInstructions2"></label>
+            <label class="f">Numbering style
+              <select id="bNumStyle">
+                <option value="numbered">Numbered boxes (1, 2, 3…)</option>
+                <option value="single">Single box, mark with X</option>
+                <option value="circle">Single circle, mark with tick</option>
+              </select>
+            </label>
+            <label class="check"><input type="checkbox" id="bSample"> Mark as a SAMPLE ballot</label>
+          </div>
+        </details>
+        <details class="sec">
+          <summary>MMP column labels</summary>
+          <div class="sec-body">
+            <div class="row2">
+              <label class="f">Left column (electorate)<input type="text" id="bMmpElecLabel"></label>
+              <label class="f">Right column (party)<input type="text" id="bMmpPartyLabel"></label>
+            </div>
+          </div>
+        </details>
+        <details class="sec" open>
+          <summary>Candidates</summary>
+          <div class="sec-body">
+            <div class="ballot-dist-tabs" id="bDistTabs" hidden></div>
+            <div id="bDistFields"></div>
+            <label class="check mini"><input type="checkbox" id="bBwUploads"> Convert uploaded logos to black &amp; white</label>
+            <p class="hint" id="bCandLabel" style="margin:4px 0 0">Candidates</p>
+            <div id="bCandList" style="display:grid;gap:10px"></div>
+            <button class="btn small" id="bAddCand">Add candidate</button>
+            <div id="bPartyWrap" hidden>
+              <p class="hint" style="margin:14px 0 2px">Party vote (right-hand column)</p>
+              <div id="bPartyList" style="display:grid;gap:10px"></div>
+              <button class="btn small" id="bAddParty">Add party</button>
+            </div>
+          </div>
+        </details>
+        <details class="sec">
+          <summary>Layout</summary>
+          <div class="sec-body">
+            <label class="f">Ballot width (px)<input type="number" id="bWidth" min="260" max="480" step="10"></label>
+            <p class="hint">For the multi-district grid, every district is drawn side by side at this width when you download.</p>
+          </div>
+        </details>
+      </div>
+      <div class="wiki-preview"><div id="ballotPreview"></div></div>
+    </div>
+  </div>
+</div>
+</div>
+
+<div class="view" id="viewPoster">
+<div class="tool-wrap">
+  <div class="tool-top">
+    <button class="btn back" data-goto="home">&larr; Home</button>
+    <div><h2>Poster Maker</h2><p class="hint" style="margin:0">Campaign posters — attack ads, comparisons, policy splits, and quote cards.</p></div>
+    <div class="spacer"></div>
+    <button class="btn primary" id="posterPng">Download PNG</button>
+  </div>
+  <div class="wiki" style="border-top:none">
+    <div class="wiki-grid">
+      <div class="wiki-editor" id="posterEditor">
+        <details class="sec" open>
+          <summary>Template</summary>
+          <div class="sec-body">
+            <select id="pTemplate">
+              <option value="attack">Attack ad (breaking headline)</option>
+              <option value="split">Split comparison (two sides)</option>
+              <option value="policy">Policy comparison (two blocks)</option>
+              <option value="quote">Quote / rally card</option>
+            </select>
+          </div>
+        </details>
+        <details class="sec" open>
+          <summary>Attack ad content</summary>
+          <div class="sec-body">
+            <label class="f">Tag label<input type="text" id="pAttackTag" placeholder="BREAKING:"></label>
+            <label class="f">Headline<textarea id="pAttackHeadline" rows="3"></textarea></label>
+            <div class="f"><span class="hint" style="margin:0">Background photo</span><button class="pic-up" id="pAttackBgBtn">Click to upload</button></div>
+            <label class="f">Authorisation line<input type="text" id="pAttackAuth" placeholder="Authorised by …"></label>
+          </div>
+        </details>
+        <details class="sec">
+          <summary>Split comparison content</summary>
+          <div class="sec-body">
+            <div class="row2">
+              <label class="f">Left heading<input type="text" id="pSplitLeftName"></label>
+              <label class="f">Left colour<div class="color-field"><input type="color" id="pSplitLeftColor"></div></label>
+            </div>
+            <div class="f"><span class="hint" style="margin:0">Left photo</span><button class="pic-up round" id="pSplitLeftPhotoBtn">Upload</button></div>
+            <label class="f">Left points (one per line)<textarea id="pSplitLeftItems" rows="4"></textarea></label>
+            <div class="row2">
+              <label class="f">Right heading<input type="text" id="pSplitRightName"></label>
+              <label class="f">Right colour<div class="color-field"><input type="color" id="pSplitRightColor"></div></label>
+            </div>
+            <div class="f"><span class="hint" style="margin:0">Right photo</span><button class="pic-up round" id="pSplitRightPhotoBtn">Upload</button></div>
+            <label class="f">Right points (one per line)<textarea id="pSplitRightItems" rows="4"></textarea></label>
+            <label class="f">Authorisation line<input type="text" id="pSplitAuth"></label>
+          </div>
+        </details>
+        <details class="sec">
+          <summary>Policy comparison content</summary>
+          <div class="sec-body">
+            <div class="row2">
+              <div class="f"><span class="hint" style="margin:0">Left photo</span><button class="pic-up" id="pPolicyLeftPhotoBtn">Upload</button></div>
+              <div class="f"><span class="hint" style="margin:0">Right photo</span><button class="pic-up" id="pPolicyRightPhotoBtn">Upload</button></div>
+            </div>
+            <div class="row2">
+              <div class="f"><span class="hint" style="margin:0">Left logos</span><button class="btn small" id="pPolicyLeftLogoAdd">Add logo</button><div class="photo-row" id="pPolicyLeftLogos"></div></div>
+              <div class="f"><span class="hint" style="margin:0">Right logos</span><button class="btn small" id="pPolicyRightLogoAdd">Add logo</button><div class="photo-row" id="pPolicyRightLogos"></div></div>
+            </div>
+            <div class="row2">
+              <label class="f">Left points (one per line)<textarea id="pPolicyLeftItems" rows="5"></textarea></label>
+              <label class="f">Right points (one per line)<textarea id="pPolicyRightItems" rows="5"></textarea></label>
+            </div>
+          </div>
+        </details>
+        <details class="sec">
+          <summary>Quote / rally content</summary>
+          <div class="sec-body">
+            <div class="f"><span class="hint" style="margin:0">Photo</span><button class="pic-up" id="pQuotePhotoBtn">Upload</button></div>
+            <div class="row2">
+              <div class="f"><span class="hint" style="margin:0">Small logo (top right)</span><button class="cand-logo-up" id="pQuoteLogoBtn"></button></div>
+              <label class="f">Panel colour<div class="color-field"><input type="color" id="pQuoteBg"></div></label>
+            </div>
+            <label class="f">Headline / quote<textarea id="pQuoteHeadline" rows="3"></textarea></label>
+            <label class="f">Subtext<input type="text" id="pQuoteSub"></label>
+          </div>
+        </details>
+        <details class="sec">
+          <summary>Layout</summary>
+          <div class="sec-body"><label class="f">Poster width (px)<input type="number" id="pWidth" min="260" max="480" step="10"></label></div>
+        </details>
+      </div>
+      <div class="wiki-preview"><div id="posterPreview"></div></div>
+    </div>
+  </div>
+</div>
+</div>
+
+<div class="view" id="viewNight">
+<div class="tool-wrap">
+  <div class="tool-top">
+    <button class="btn back" data-goto="home">&larr; Home</button>
+    <div><h2>Election Night Graphics</h2><p class="hint" style="margin:0">Broadcast-style seat tallies, win banners, and electorate call tickers.</p></div>
+    <div class="spacer"></div>
+    <button class="btn" id="nightLoadParties">Load parties from graphic</button>
+    <button class="btn primary" id="nightPng">Download PNG</button>
+  </div>
+  <div class="wiki" style="border-top:none">
+    <div class="wiki-grid">
+      <div class="wiki-editor" id="nightEditor">
+        <details class="sec" open>
+          <summary>Sections to show</summary>
+          <div class="sec-body">
+            <label class="check"><input type="checkbox" id="nShowTally"> Seat tally bar</label>
+            <label class="check"><input type="checkbox" id="nShowBanner"> Win declaration banner</label>
+            <label class="check"><input type="checkbox" id="nShowTicker"> Electorate call ticker</label>
+            <div class="row2">
+              <label class="f">Network / brand<input type="text" id="nBrand"></label>
+              <label class="f">Coverage title<input type="text" id="nTitle"></label>
+            </div>
+          </div>
+        </details>
+        <details class="sec" open>
+          <summary>Seat tally</summary>
+          <div class="sec-body">
+            <div id="nPartyList" style="display:grid;gap:8px"></div>
+            <button class="btn small" id="nAddParty">Add party</button>
+            <div class="row2">
+              <label class="f">Target (seats for majority)<input type="number" id="nTarget"></label>
+              <label class="f">Seats remaining to declare<input type="number" id="nRemaining"></label>
+            </div>
+          </div>
+        </details>
+        <details class="sec">
+          <summary>Win banner</summary>
+          <div class="sec-body">
+            <label class="f">Banner text<input type="text" id="nBannerText"></label>
+            <label class="f">Banner colour<div class="color-field"><input type="color" id="nBannerColor"></div></label>
+          </div>
+        </details>
+        <details class="sec">
+          <summary>Electorate call ticker</summary>
+          <div class="sec-body">
+            <div class="row2">
+              <label class="f">Electorate<input type="text" id="nTickerSeat"></label>
+              <label class="f">Result tag<input type="text" id="nTickerTag" placeholder="LIBERAL GAIN"></label>
+            </div>
+            <label class="f">Headline<input type="text" id="nTickerHeadline"></label>
+            <div class="row2">
+              <label class="f">Candidate<input type="text" id="nTickerCandidate"></label>
+              <label class="f">Vote %<input type="text" id="nTickerPct"></label>
+            </div>
+            <div class="row2">
+              <label class="f">% counted<input type="text" id="nTickerCounted"></label>
+              <label class="f">Tag colour<div class="color-field"><input type="color" id="nTickerTagColor"></div></label>
+            </div>
+          </div>
+        </details>
+        <details class="sec">
+          <summary>Layout</summary>
+          <div class="sec-body"><label class="f">Width (px)<input type="number" id="nWidth" min="420" max="760" step="10"></label></div>
+        </details>
+      </div>
+      <div class="wiki-preview"><div id="nightPreview"></div></div>
+    </div>
+  </div>
+</div>
+</div>
+
+<dialog id="logoLibDlg" aria-labelledby="logoLibTitle" style="width:min(92vw,520px)">
+  <strong id="logoLibTitle">Logo library</strong>
+  <p class="hint" style="margin:6px 0 12px">Logos you've uploaded anywhere in DESV. Click one to use it here.</p>
+  <div id="logoLibGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px;max-height:50vh;overflow:auto"></div>
+  <div style="display:flex;justify-content:space-between;margin-top:14px">
+    <button class="btn small danger" id="logoLibClear">Clear library</button>
+    <button class="btn" id="logoLibClose">Close</button>
+  </div>
+</dialog>
+<input type="file" id="toolFileInput" accept="image/*" class="vh" tabindex="-1">
 
 <dialog id="fallback">
   <strong>Save your image</strong>
@@ -4775,6 +5210,711 @@ $("#exitFocus").addEventListener("click", () => {
   state.focusMode = ""; syncBound(); applyFocus();
 });
 function renderAll(){ syncBound(); renderBlocs(); renderParties(); renderWbEditor(); renderMapsEditor(); renderRtEditor(); renderRtSections(); renderLibrary(); applySectionVisibility(); applyFocus(); schedule(); }
+
+/* ---------- Turn each stacked accordion into a compact tab menu ---------- */
+function tabifyAccordion(container, opts = {}){
+  if (!container) return;
+  const dets = Array.from(container.children).filter(el => el.tagName === "DETAILS" && el.classList.contains("sec"));
+  if (!dets.length) return;
+  const bar = document.createElement("div");
+  bar.className = "tab-bar" + (opts.sticky ? " sticky" : "");
+  bar.setAttribute("role", "tablist");
+  let defaultIdx = 0;
+  for (let i = 0; i < dets.length; i++){ if (dets[i].open){ defaultIdx = i; break; } }
+  const btns = [], panels = [];
+  dets.forEach((d, i) => {
+    const summary = d.querySelector(":scope > summary");
+    const body = d.querySelector(":scope > .sec-body");
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "tab-btn";
+    btn.setAttribute("role", "tab");
+    btn.textContent = summary ? summary.textContent : `Section ${i + 1}`;
+    btn.addEventListener("click", () => activate(i));
+    bar.appendChild(btn);
+    btns.push(btn);
+    if (body){ body.classList.add("tab-panel"); panels.push(body); } else { panels.push(null); }
+  });
+  function activate(i){
+    btns.forEach((b, j) => { b.classList.toggle("active", j === i); b.setAttribute("aria-selected", j === i ? "true" : "false"); });
+    panels.forEach((p, j) => { if (p) p.classList.toggle("active", j === i); });
+  }
+  container.insertBefore(bar, dets[0]);
+  dets.forEach(d => {
+    const body = d.querySelector(":scope > .sec-body");
+    if (body) container.insertBefore(body, d);
+    d.remove();
+  });
+  activate(defaultIdx);
+}
+tabifyAccordion($(".side"), { sticky: true });
+tabifyAccordion($("#wiki .wiki-editor"), { sticky: true });
+tabifyAccordion($("#results .wiki-editor"), { sticky: true });
+
+/* ================= DESV v1.0: Home screen, Ballot designer, Poster maker, Night graphics ================= */
+const DESV_VERSION = "1.0";
+if ($("#homeVer")) $("#homeVer").textContent = "v" + DESV_VERSION;
+
+/* ---------- shared: logo library + upload/export helpers ---------- */
+const LOGOLIB_STORE = "desv:logolib:v1";
+function loadLib(){ try{ const a = JSON.parse(localStorage.getItem(LOGOLIB_STORE) || "[]"); return Array.isArray(a) ? a : []; }catch(e){ return []; } }
+function saveLib(lib){ try{ localStorage.setItem(LOGOLIB_STORE, JSON.stringify(lib)); }catch(e){} }
+let _u2 = 1; const nid2 = () => "x" + (_u2++);
+function addLogoToLib(src, name){
+  if (!src) return;
+  const lib = loadLib();
+  lib.unshift({ id: nid2(), src, name: name || "" });
+  while (lib.length > 48) lib.pop();
+  saveLib(lib);
+}
+function fileToDataURL(file, maxDim, done){
+  const r = new FileReader();
+  r.onload = () => {
+    const img = new Image();
+    img.onload = () => {
+      const sc = Math.min(1, maxDim / Math.max(img.width, img.height, 1));
+      const c = document.createElement("canvas");
+      c.width = Math.max(1, Math.round(img.width * sc)); c.height = Math.max(1, Math.round(img.height * sc));
+      c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+      done(c.toDataURL(file.type === "image/png" || file.type === "image/svg+xml" ? "image/png" : "image/jpeg", 0.92));
+    };
+    img.onerror = () => toast("Couldn't read that image. Try a different file.");
+    img.src = r.result;
+  };
+  r.readAsDataURL(file);
+}
+function toBW(dataURL, done){
+  const img = new Image();
+  img.onload = () => {
+    const c = document.createElement("canvas"); c.width = img.width || 1; c.height = img.height || 1;
+    const x = c.getContext("2d");
+    x.filter = "grayscale(1) contrast(1.35) brightness(1.05)";
+    x.drawImage(img, 0, 0);
+    done(c.toDataURL("image/png"));
+  };
+  img.onerror = () => done(dataURL);
+  img.src = dataURL;
+}
+let toolUploadTarget = null;
+function openToolFile(target){ toolUploadTarget = target; $("#toolFileInput").value = ""; $("#toolFileInput").click(); }
+$("#toolFileInput").addEventListener("change", e => {
+  const file = e.target.files && e.target.files[0], target = toolUploadTarget;
+  if (!file || !target) return;
+  if (!/^image\//.test(file.type)){ toast("That file isn't an image. Choose a JPG, PNG or WebP."); return; }
+  fileToDataURL(file, target.max || 500, dataUrl => {
+    const finish = src => { target.set(src); if (target.addToLib !== false) addLogoToLib(src, target.libName || ""); };
+    if (target.bw) toBW(dataUrl, finish); else finish(dataUrl);
+  });
+});
+let logoLibCb = null;
+function openLogoLib(cb){
+  logoLibCb = cb;
+  const lib = loadLib();
+  $("#logoLibGrid").innerHTML = lib.length
+    ? lib.map((l, i) => `<button class="cand-logo-up" data-lgpick="${i}" style="background-image:url('${l.src}');width:60px;height:60px" title="${esc(l.name || "")}"></button>`).join("")
+    : `<p class="hint">No logos uploaded yet — upload one anywhere in the Ballot or Poster tools and it'll show up here.</p>`;
+  $("#logoLibDlg").showModal();
+}
+$("#logoLibGrid").addEventListener("click", e => {
+  const b = e.target.closest("[data-lgpick]"); if (!b) return;
+  const lib = loadLib(), l = lib[+b.dataset.lgpick]; if (!l) return;
+  if (logoLibCb) logoLibCb(l.src);
+  $("#logoLibDlg").close();
+});
+$("#logoLibClose").addEventListener("click", () => $("#logoLibDlg").close());
+$("#logoLibClear").addEventListener("click", () => { saveLib([]); openLogoLib(logoLibCb); toast("Logo library cleared"); });
+async function exportNodePng(previewSel, filenameBase, btn){
+  if (btn) btn.disabled = true;
+  try {
+    const h2c = await loadH2C();
+    const src = document.querySelector(previewSel + " > *");
+    if (!src){ toast("Nothing to export yet."); return; }
+    const holder = document.createElement("div");
+    holder.style.cssText = "position:fixed;left:-10000px;top:0;padding:0;margin:0;background:transparent";
+    holder.appendChild(src.cloneNode(true));
+    document.body.appendChild(holder);
+    const node = holder.firstElementChild;
+    await Promise.all($$("img", node).map(im => im.complete ? 0 : new Promise(r => { im.onload = im.onerror = r; })));
+    const canvas = await h2c(node, { scale: 2, backgroundColor: null, logging: false, useCORS: false });
+    holder.remove();
+    const blob = await new Promise((res, rej) => canvas.toBlob(b => b ? res(b) : rej(new Error("empty")), "image/png"));
+    await offerFile(filenameBase + ".png", blob);
+  } catch(e){
+    toast("Couldn't create that image. Check your connection and try again.");
+  } finally { if (btn) btn.disabled = false; }
+}
+
+/* ---------- Home screen & view router ---------- */
+const TOOLS = [
+  { id: "graphic", title: "Election Graphic Maker", desc: "Wikipedia-style infoboxes, results tables, bar charts and hemicycles.", icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V10M10 19V5M16 19v-7M22 19H2"/></svg>` },
+  { id: "ballot", title: "Ballot Paper Designer", desc: "Printable ballots — preferential, FPTP, or two-vote MMP.", icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h5M8 12l2 2 4-4M8 17h8"/></svg>` },
+  { id: "poster", title: "Poster Maker", desc: "Attack ads, split comparisons, policy posters and quote cards.", icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 15l5-5 4 4 5-6 4 5"/></svg>` },
+  { id: "night", title: "Election Night Graphics", desc: "Broadcast-style seat tallies, win banners and call tickers.", icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16l4-4 3 3 6-7 3 3"/><path d="M3 20h18"/></svg>` }
+];
+function renderHomeGrid(){
+  $("#homeGrid").innerHTML = TOOLS.map(t => `<button class="home-card" data-goto="${t.id}">
+      <span class="home-card-ic">${t.icon}</span>
+      <strong>${esc(t.title)}</strong>
+      <span class="home-desc">${esc(t.desc)}</span>
+    </button>`).join("");
+}
+renderHomeGrid();
+function homeSig(st){ return (st.title || "") + "|" + st.parties.map(p => `${p.abbr}:${p.seats}:${p.votes}:${p.bloc}`).join(","); }
+if (savedSession && homeSig(savedSession) !== homeSig(PRESETS.blank())) $("#homeContinue").hidden = false;
+$("#homeContinueBtn").addEventListener("click", () => goView("graphic"));
+function goView(v){
+  document.body.dataset.view = v;
+  $("#navHome").hidden = v === "home";
+  window.scrollTo(0, 0);
+  if (v === "graphic"){ updateMobileZoom(); schedule(); }
+  else if (v === "ballot") renderBallotPreview();
+  else if (v === "poster") renderPosterPreview();
+  else if (v === "night") renderNightPreview();
+}
+document.addEventListener("click", e => {
+  const g = e.target.closest("[data-goto]"); if (!g) return;
+  goView(g.dataset.goto);
+});
+$("#navHome").addEventListener("click", () => goView("home"));
+
+/* ---------- Ballot paper designer ---------- */
+const BALLOT_STORE = "desv:ballot:v1";
+const DISTRICT_ACCENTS = ["#0033A0", "#C8102E", "#2E7D32", "#6A1B9A"];
+function blankCand(over){ return Object.assign({ id: nid2(), surname: "", given: "", party: "", color: "#4338CA", logo: null, independent: false }, over || {}); }
+function blankPartyCand(over){ return Object.assign({ id: nid2(), name: "", color: "#4338CA", logo: null }, over || {}); }
+function blankDistrict(name, accent){
+  return { id: nid2(), name: name || "Sample District", accent: accent || DISTRICT_ACCENTS[0], candidates: [
+    blankCand({ surname: "Smith", given: "Jordan", party: "Independent", independent: true, color: "#888888" }),
+    blankCand({ surname: "Lee", given: "Priya", party: "Labor Party", color: "#C8102E" }),
+    blankCand({ surname: "Khan", given: "Ahmed", party: "Liberal Party", color: "#1C4F9C" })
+  ] };
+}
+function defaultBallot(){
+  return {
+    system: "au-pref",
+    authority: "Electoral Commission",
+    authorityLogo: null,
+    electionName: "2026 General Election",
+    accent: "#0033A0",
+    paperTitle: "Ballot Paper",
+    paperSub: "Election of one member of the Legislative Assembly",
+    instructions: "Number the boxes from 1 in the order of your choice. Number every box to make your vote count.",
+    instructions2: "",
+    bilingual: false,
+    numStyle: "numbered",
+    showSample: false,
+    activeDistrict: 0,
+    districts: [blankDistrict("Sample District", "#0033A0")],
+    mmpElectorateLabel: "Electorate vote",
+    mmpPartyLabel: "Party vote",
+    mmpElectorateCands: [
+      blankCand({ surname: "Bartels", given: "Hans Peter", party: "Social Democrats", color: "#C8102E" }),
+      blankCand({ surname: "Müller", given: "Klaus", party: "Greens", color: "#2E7D32" })
+    ],
+    mmpPartyCands: [
+      blankPartyCand({ name: "Social Democrats", color: "#C8102E" }),
+      blankPartyCand({ name: "Greens", color: "#2E7D32" }),
+      blankPartyCand({ name: "Liberals", color: "#F2C300" })
+    ],
+    width: 340
+  };
+}
+function loadBallot(){ try{ const raw = localStorage.getItem(BALLOT_STORE); const b = raw ? JSON.parse(raw) : null; return b && b.districts ? Object.assign(defaultBallot(), b) : null; }catch(e){ return null; } }
+let ballot = loadBallot() || defaultBallot();
+function saveBallot(){ try{ localStorage.setItem(BALLOT_STORE, JSON.stringify(ballot)); }catch(e){} }
+function activeDist(){ return ballot.districts[ballot.activeDistrict] || ballot.districts[0]; }
+function ballotBoxHTML(i){
+  if (ballot.numStyle === "numbered") return `<div class="ballot-num">${i + 1}</div>`;
+  if (ballot.numStyle === "circle") return `<div class="ballot-box circle"></div>`;
+  return `<div class="ballot-box"></div>`;
+}
+function ballotCandHTML(c){
+  return `<div class="ballot-cand">
+      <b>${esc(c.surname || "CANDIDATE")}${c.given ? `, <span class="giv">${esc(c.given)}</span>` : ""}</b>
+      <span class="ballot-partyname${c.independent ? " ind" : ""}">${esc(c.independent ? "Independent" : (c.party || ""))}</span>
+    </div>${c.logo ? `<img class="ballot-logo" src="${c.logo}">` : ""}`;
+}
+function renderBallotCard(d, isGrid){
+  const acc = isGrid ? d.accent : ballot.accent;
+  const sample = ballot.showSample ? `<div class="ballot-sample">SAMPLE</div>` : "";
+  const crest = ballot.authorityLogo ? `<img class="ballot-crest" src="${ballot.authorityLogo}">` : `<span class="ballot-crest placeholder"></span>`;
+  const rows = d.candidates.map((c, i) => `<div class="ballot-row${ballot.system === "fptp" ? " right" : ""}">${ballotBoxHTML(i)}${ballotCandHTML(c)}</div>`).join("");
+  return `<div class="ballot-sheet${isGrid ? " grid-item" : ""}" style="--bc:${esc(acc)}">
+      ${sample}
+      <div class="ballot-crestrow">${crest}<div class="ballot-authority">${esc(ballot.authority || "")}</div></div>
+      <div class="ballot-election" style="border-color:${esc(acc)}">${esc(ballot.electionName || "")}</div>
+      <div class="ballot-district">${esc(d.name || "")}</div>
+      <div class="ballot-papertitle">${esc(ballot.paperTitle || "Ballot Paper")}</div>
+      <div class="ballot-papersub">${esc(ballot.paperSub || "")}</div>
+      <div class="ballot-instructions">${esc(ballot.instructions || "")}${ballot.bilingual && ballot.instructions2 ? `<span class="sub">${esc(ballot.instructions2)}</span>` : ""}</div>
+      <div class="ballot-rows">${rows}</div>
+      <div class="ballot-footer">Remember — ${ballot.numStyle === "numbered" ? "number every box" : "mark only one box"} to make your vote count.</div>
+    </div>`;
+}
+function renderBallotMMP(){
+  const d = ballot.districts[0], acc = ballot.accent;
+  const sample = ballot.showSample ? `<div class="ballot-sample">SAMPLE</div>` : "";
+  const crest = ballot.authorityLogo ? `<img class="ballot-crest" src="${ballot.authorityLogo}">` : `<span class="ballot-crest placeholder"></span>`;
+  const box = `<div class="ballot-box${ballot.numStyle === "circle" ? " circle" : ""}" style="width:14px;height:14px"></div>`;
+  const elec = ballot.mmpElectorateCands.map((c, i) => `<div class="ballot-mmp-row"><span class="ballot-mmp-num">${i + 1}</span>${box}<div class="ballot-cand">${ballotCandHTML(c)}</div></div>`).join("");
+  const party = ballot.mmpPartyCands.map((c, i) => `<div class="ballot-mmp-row"><span class="ballot-mmp-num">${i + 1}</span>${box}<div class="ballot-cand"><b>${esc(c.name || "")}</b></div>${c.logo ? `<img class="ballot-logo" src="${c.logo}" style="width:20px;height:20px">` : ""}</div>`).join("");
+  return `<div class="ballot-sheet" style="--bc:${esc(acc)}">
+      ${sample}
+      <div class="ballot-crestrow">${crest}<div class="ballot-authority">${esc(ballot.authority || "")}</div></div>
+      <div class="ballot-election" style="border-color:${esc(acc)}">${esc(ballot.electionName || "")}</div>
+      <div class="ballot-district">${esc(d.name || "")}</div>
+      <div class="ballot-papertitle">${esc(ballot.paperTitle || "Ballot Paper")}</div>
+      <div class="ballot-instructions">${esc(ballot.instructions || "")}</div>
+      <div class="ballot-mmp">
+        <div class="ballot-mmp-col"><div class="ballot-mmp-head">${esc(ballot.mmpElectorateLabel || "Electorate vote")}</div>${elec}</div>
+        <div class="ballot-mmp-col"><div class="ballot-mmp-head">${esc(ballot.mmpPartyLabel || "Party vote")}</div>${party}</div>
+      </div>
+      <div class="ballot-footer">Vote for only one candidate and only one party.</div>
+    </div>`;
+}
+function renderBallotPreview(){
+  const root = $("#ballotPreview"); if (!root) return;
+  let html;
+  if (ballot.system === "mmp") html = renderBallotMMP();
+  else if (ballot.system === "au-grid") html = `<div class="ballot-grid-wrap">${ballot.districts.map(d => renderBallotCard(d, true)).join("")}</div>`;
+  else html = renderBallotCard(ballot.districts[0], false);
+  root.innerHTML = html;
+  $$(".ballot-sheet:not(.grid-item)", root).forEach(n => n.style.width = ballot.width + "px");
+}
+function renderBDistTabs(){
+  const wrap = $("#bDistTabs");
+  if (ballot.system !== "au-grid"){ wrap.hidden = true; wrap.innerHTML = ""; return; }
+  wrap.hidden = false;
+  wrap.innerHTML = ballot.districts.map((d, i) => `<button type="button" class="tab-btn${i === ballot.activeDistrict ? " active" : ""}" data-bdisttab="${i}">${esc(d.name || "District " + (i + 1))}</button>`).join("")
+    + `<button type="button" class="btn small" id="bAddDist"${ballot.districts.length >= 4 ? " disabled" : ""}>+ District</button>`
+    + (ballot.districts.length > 1 ? `<button type="button" class="btn small danger" id="bDelDist">Remove</button>` : "");
+}
+function renderBDistFields(){
+  const d = activeDist(); if (!d) return;
+  const showAccent = ballot.system === "au-grid";
+  $("#bDistFields").innerHTML = `
+    <label class="f">${ballot.system === "mmp" ? "Electorate name" : "District / constituency name"}<input type="text" id="bDistName" value="${esc(d.name)}"></label>
+    ${showAccent ? `<label class="f">District accent colour<div class="color-field"><input type="color" id="bDistAccent" value="${esc(d.accent)}"><input type="text" id="bDistAccentHex" value="${esc(d.accent)}"></div></label>` : ""}
+  `;
+}
+function candRowHTML(c, list){
+  return `<div class="cand-row" data-cid="${c.id}" data-list="${list}" style="--cc:${esc(c.color)}">
+    <button type="button" class="cand-logo-up" data-cact="logo" style="background-image:${c.logo ? `url('${c.logo}')` : "none"}" title="Upload logo"></button>
+    <div class="fields">
+      <input type="text" data-cf="surname" value="${esc(c.surname)}" placeholder="SURNAME">
+      <input type="text" data-cf="given" value="${esc(c.given)}" placeholder="Given name(s)">
+      <input type="text" data-cf="party" value="${esc(c.party)}" placeholder="Party / description" style="grid-column:1/-1">
+      <div class="color-field" style="grid-column:1/-1"><input type="color" data-cf="color" value="${esc(c.color)}"><label class="check mini"><input type="checkbox" data-cf="independent"${c.independent ? " checked" : ""}> Independent</label></div>
+    </div>
+    <div class="cand-moves">
+      <button type="button" class="btn icon small" data-cact="up" title="Move up">↑</button>
+      <button type="button" class="btn icon small" data-cact="down" title="Move down">↓</button>
+      <button type="button" class="btn icon small danger" data-cact="del" title="Remove">✕</button>
+    </div>
+  </div>`;
+}
+function partyRowHTML(c){
+  return `<div class="cand-row" data-cid="${c.id}" data-list="mmpParty" style="--cc:${esc(c.color)}">
+    <button type="button" class="cand-logo-up" data-cact="logo" style="background-image:${c.logo ? `url('${c.logo}')` : "none"}" title="Upload logo"></button>
+    <div class="fields">
+      <input type="text" data-cf="name" value="${esc(c.name)}" placeholder="Party name" style="grid-column:1/-1">
+      <div class="color-field" style="grid-column:1/-1"><input type="color" data-cf="color" value="${esc(c.color)}"></div>
+    </div>
+    <div class="cand-moves">
+      <button type="button" class="btn icon small" data-cact="up" title="Move up">↑</button>
+      <button type="button" class="btn icon small" data-cact="down" title="Move down">↓</button>
+      <button type="button" class="btn icon small danger" data-cact="del" title="Remove">✕</button>
+    </div>
+  </div>`;
+}
+function renderBCandLists(){
+  $("#bPartyWrap").hidden = ballot.system !== "mmp";
+  $("#bAddParty").hidden = ballot.system !== "mmp";
+  if (ballot.system === "mmp"){
+    $("#bCandLabel").textContent = (ballot.mmpElectorateLabel || "Electorate") + " candidates";
+    $("#bCandList").innerHTML = ballot.mmpElectorateCands.map(c => candRowHTML(c, "mmpElec")).join("");
+    $("#bPartyList").innerHTML = ballot.mmpPartyCands.map(c => partyRowHTML(c)).join("");
+  } else {
+    $("#bCandLabel").textContent = "Candidates";
+    $("#bCandList").innerHTML = activeDist().candidates.map(c => candRowHTML(c, "dist")).join("");
+  }
+}
+function getBList(listName){
+  if (listName === "mmpElec") return ballot.mmpElectorateCands;
+  if (listName === "mmpParty") return ballot.mmpPartyCands;
+  return activeDist().candidates;
+}
+function renderBallotEditorAll(){
+  $("#bSystem").value = ballot.system;
+  $("#bAuthority").value = ballot.authority;
+  $("#bAuthorityLogoBtn").style.backgroundImage = ballot.authorityLogo ? `url('${ballot.authorityLogo}')` : "none";
+  $("#bAccent").value = normHex(ballot.accent) || "#0033A0";
+  $("#bAccentHex").value = ballot.accent;
+  $("#bElectionName").value = ballot.electionName;
+  $("#bPaperTitle").value = ballot.paperTitle;
+  $("#bPaperSub").value = ballot.paperSub;
+  $("#bInstructions").value = ballot.instructions;
+  $("#bBilingual").checked = ballot.bilingual;
+  $("#bInstr2Wrap").hidden = !ballot.bilingual;
+  $("#bInstructions2").value = ballot.instructions2;
+  $("#bNumStyle").value = ballot.numStyle;
+  $("#bSample").checked = ballot.showSample;
+  $("#bMmpElecLabel").value = ballot.mmpElectorateLabel;
+  $("#bMmpPartyLabel").value = ballot.mmpPartyLabel;
+  $("#bWidth").value = ballot.width;
+  renderBDistTabs();
+  renderBDistFields();
+  renderBCandLists();
+  renderBallotPreview();
+  saveBallot();
+}
+$("#bSystem").addEventListener("change", e => {
+  ballot.system = e.target.value;
+  if (ballot.system === "au-grid"){ if (ballot.districts.length < 2) ballot.districts.push(blankDistrict("District " + (ballot.districts.length + 1), DISTRICT_ACCENTS[ballot.districts.length % 4])); }
+  else { ballot.districts = [activeDist()]; ballot.activeDistrict = 0; }
+  if (ballot.system === "au-pref") ballot.numStyle = "numbered";
+  if (ballot.system === "fptp") ballot.numStyle = "single";
+  if (ballot.system === "mmp") ballot.numStyle = "circle";
+  renderBallotEditorAll();
+});
+[["bAuthority","authority"],["bElectionName","electionName"],["bPaperTitle","paperTitle"],["bPaperSub","paperSub"],["bInstructions","instructions"],["bInstructions2","instructions2"],["bMmpElecLabel","mmpElectorateLabel"],["bMmpPartyLabel","mmpPartyLabel"]].forEach(([id, field]) => {
+  $("#" + id).addEventListener("input", () => {
+    ballot[field] = $("#" + id).value;
+    if (id === "bMmpElecLabel" || id === "bMmpPartyLabel") renderBCandLists();
+    renderBallotPreview(); saveBallot();
+  });
+});
+$("#bBilingual").addEventListener("change", () => { ballot.bilingual = $("#bBilingual").checked; $("#bInstr2Wrap").hidden = !ballot.bilingual; renderBallotPreview(); saveBallot(); });
+$("#bNumStyle").addEventListener("change", () => { ballot.numStyle = $("#bNumStyle").value; renderBallotPreview(); saveBallot(); });
+$("#bSample").addEventListener("change", () => { ballot.showSample = $("#bSample").checked; renderBallotPreview(); saveBallot(); });
+$("#bWidth").addEventListener("input", () => { ballot.width = clamp(num($("#bWidth").value) || 340, 260, 480); renderBallotPreview(); saveBallot(); });
+$("#bAccent").addEventListener("input", () => { ballot.accent = $("#bAccent").value; $("#bAccentHex").value = ballot.accent; renderBallotPreview(); saveBallot(); });
+$("#bAccentHex").addEventListener("input", () => { const v = normHex($("#bAccentHex").value); if (v){ ballot.accent = v; $("#bAccent").value = v; renderBallotPreview(); saveBallot(); } });
+$("#bAuthorityLogoBtn").addEventListener("click", () => openToolFile({ max: 220, bw: $("#bBwUploads").checked, libName: "Authority crest", set: src => { ballot.authorityLogo = src; $("#bAuthorityLogoBtn").style.backgroundImage = `url('${src}')`; renderBallotPreview(); saveBallot(); } }));
+$("#bAuthorityLogoLib").addEventListener("click", () => openLogoLib(src => { ballot.authorityLogo = src; $("#bAuthorityLogoBtn").style.backgroundImage = `url('${src}')`; renderBallotPreview(); saveBallot(); }));
+$("#bAuthorityLogoDel").addEventListener("click", () => { ballot.authorityLogo = null; $("#bAuthorityLogoBtn").style.backgroundImage = "none"; renderBallotPreview(); saveBallot(); });
+$("#bDistTabs").addEventListener("click", e => {
+  const t = e.target.closest("[data-bdisttab]");
+  if (t){ ballot.activeDistrict = +t.dataset.bdisttab; renderBDistTabs(); renderBDistFields(); renderBCandLists(); return; }
+  if (e.target.id === "bAddDist" && ballot.districts.length < 4){
+    ballot.districts.push(blankDistrict("District " + (ballot.districts.length + 1), DISTRICT_ACCENTS[ballot.districts.length % 4]));
+    ballot.activeDistrict = ballot.districts.length - 1;
+    renderBDistTabs(); renderBDistFields(); renderBCandLists(); renderBallotPreview(); saveBallot();
+  }
+  if (e.target.id === "bDelDist" && ballot.districts.length > 1){
+    ballot.districts.splice(ballot.activeDistrict, 1);
+    ballot.activeDistrict = clamp(ballot.activeDistrict, 0, ballot.districts.length - 1);
+    renderBDistTabs(); renderBDistFields(); renderBCandLists(); renderBallotPreview(); saveBallot();
+  }
+});
+$("#bDistFields").addEventListener("input", e => {
+  const d = activeDist();
+  if (e.target.id === "bDistName"){ d.name = e.target.value; renderBDistTabs(); renderBallotPreview(); saveBallot(); }
+  if (e.target.id === "bDistAccent"){ d.accent = e.target.value; $("#bDistAccentHex").value = d.accent; renderBallotPreview(); saveBallot(); }
+  if (e.target.id === "bDistAccentHex"){ const v = normHex(e.target.value); if (v){ d.accent = v; $("#bDistAccent").value = v; renderBallotPreview(); saveBallot(); } }
+});
+$("#bAddCand").addEventListener("click", () => { activeDist().candidates.push(blankCand()); renderBCandLists(); renderBallotPreview(); saveBallot(); });
+$("#bAddParty").addEventListener("click", () => { ballot.mmpPartyCands.push(blankPartyCand()); renderBCandLists(); renderBallotPreview(); saveBallot(); });
+function wireCandList(containerId){
+  const el = $("#" + containerId);
+  el.addEventListener("input", e => {
+    const row = e.target.closest("[data-cid]"); if (!row) return;
+    const list = getBList(row.dataset.list);
+    const c = list.find(x => x.id === row.dataset.cid); if (!c) return;
+    const f = e.target.dataset.cf; if (!f) return;
+    c[f] = f === "independent" ? e.target.checked : e.target.value;
+    if (f === "color") row.style.setProperty("--cc", c.color);
+    renderBallotPreview(); saveBallot();
+  });
+  el.addEventListener("click", e => {
+    const row = e.target.closest("[data-cid]"); if (!row) return;
+    const list = getBList(row.dataset.list);
+    const idx = list.findIndex(x => x.id === row.dataset.cid); if (idx < 0) return;
+    const act = e.target.closest("[data-cact]"); if (!act) return;
+    const kind = act.dataset.cact;
+    if (kind === "del"){ if (list.length > 1) list.splice(idx, 1); else { toast("Keep at least one."); return; } }
+    else if (kind === "up" && idx > 0){ [list[idx - 1], list[idx]] = [list[idx], list[idx - 1]]; }
+    else if (kind === "down" && idx < list.length - 1){ [list[idx + 1], list[idx]] = [list[idx], list[idx + 1]]; }
+    else if (kind === "logo"){
+      openToolFile({ max: 160, bw: $("#bBwUploads").checked, libName: list[idx].party || list[idx].name || "", set: src => { list[idx].logo = src; renderBCandLists(); renderBallotPreview(); saveBallot(); } });
+      return;
+    } else return;
+    renderBCandLists(); renderBallotPreview(); saveBallot();
+  });
+}
+wireCandList("bCandList");
+wireCandList("bPartyList");
+$("#ballotLoadParties").addEventListener("click", () => {
+  if (!state.parties.length){ toast("Your Election Graphic Maker has no parties yet."); return; }
+  if (ballot.system === "mmp") ballot.mmpPartyCands = state.parties.map(p => blankPartyCand({ name: (p.wb && p.wb.partyName) || p.abbr, color: normHex(p.color) || "#888888" }));
+  else activeDist().candidates = state.parties.map(p => blankCand({ surname: (p.wb && p.wb.partyName) || p.abbr, party: p.abbr, color: normHex(p.color) || "#888888" }));
+  renderBCandLists(); renderBallotPreview(); saveBallot();
+  toast("Loaded parties from your graphic");
+});
+$("#ballotPng").addEventListener("click", e => exportNodePng("#ballotPreview", "ballot-" + ballot.system, e.currentTarget));
+
+/* ---------- Poster maker ---------- */
+const POSTER_STORE = "desv:poster:v1";
+function defaultPoster(){
+  return {
+    template: "attack",
+    attackTag: "BREAKING:",
+    attackHeadline: "Candidate to cut hospital funding, families to pay the price.",
+    attackBg: null,
+    attackAuth: "Authorised by Example Pty Ltd, 1 Example St, Example",
+    splitLeftName: "Our Plan", splitLeftColor: "#C8102E", splitLeftPhoto: null,
+    splitLeftItems: "Opening new clinics\nExpanding hospital services\nDelivering more surgeries",
+    splitRightName: "Their Plan", splitRightColor: "#1B2A4A", splitRightPhoto: null,
+    splitRightItems: "Cutting frontline staff\nClosing local services",
+    splitAuth: "Authorised by Example Pty Ltd, 1 Example St, Example",
+    policyLeftPhoto: null, policyRightPhoto: null, policyLeftLogos: [], policyRightLogos: [],
+    policyLeftItems: "Lower energy bills\nMore support for families\nStronger policing",
+    policyRightItems: "Higher taxes\nFewer services\nWeaker policing",
+    quotePhoto: null, quoteLogo: null, quoteBg: "#C8102E",
+    quoteHeadline: "You are more important than ever.",
+    quoteSub: "Take a stand — become a member.",
+    width: 340
+  };
+}
+function loadPoster(){ try{ const raw = localStorage.getItem(POSTER_STORE); const p = raw ? JSON.parse(raw) : null; return p ? Object.assign(defaultPoster(), p) : null; }catch(e){ return null; } }
+let poster = loadPoster() || defaultPoster();
+function savePoster(){ try{ localStorage.setItem(POSTER_STORE, JSON.stringify(poster)); }catch(e){} }
+function bulletLines(text){ return String(text || "").split("\n").map(s => s.trim()).filter(Boolean); }
+function renderPosterLogoRow(containerId, arr){
+  $("#" + containerId).innerHTML = arr.map((l, i) => `<button type="button" class="cand-logo-up" data-plogodel="${containerId}:${i}" style="background-image:url('${l}');width:30px;height:30px" title="Remove"></button>`).join("");
+}
+function renderPosterPreview(){
+  const root = $("#posterPreview"); if (!root) return;
+  let html;
+  if (poster.template === "split"){
+    html = `<div class="poster-split" style="width:${poster.width}px">
+        <div class="poster-split-heads">
+          <div class="poster-split-head" style="background:${esc(poster.splitLeftColor)}">${poster.splitLeftPhoto ? `<img src="${poster.splitLeftPhoto}">` : ""}<h3>${esc(poster.splitLeftName)}</h3></div>
+          <div class="poster-split-head" style="background:${esc(poster.splitRightColor)}">${poster.splitRightPhoto ? `<img src="${poster.splitRightPhoto}">` : ""}<h3>${esc(poster.splitRightName)}</h3></div>
+        </div>
+        <div class="poster-split-body">
+          <div class="poster-split-col" style="background:${esc(poster.splitLeftColor)}">${bulletLines(poster.splitLeftItems).map(t => `<div class="poster-split-item"><span class="mark">✓</span>${esc(t)}</div>`).join("")}</div>
+          <div class="poster-split-col" style="background:${esc(poster.splitRightColor)}">${bulletLines(poster.splitRightItems).map(t => `<div class="poster-split-item"><span class="mark">✕</span>${esc(t)}</div>`).join("")}</div>
+        </div>
+        <div class="poster-auth2">${esc(poster.splitAuth)}</div>
+      </div>`;
+  } else if (poster.template === "policy"){
+    html = `<div class="poster-policy" style="width:${poster.width}px">
+        <div class="poster-policy-top">
+          <div>${poster.policyLeftPhoto ? `<img src="${poster.policyLeftPhoto}">` : ""}</div>
+          <div style="background:#8a1230">${poster.policyRightPhoto ? `<img src="${poster.policyRightPhoto}">` : ""}</div>
+        </div>
+        <div class="poster-policy-logos">
+          <div class="plside">${poster.policyLeftLogos.map(l => `<img src="${l}">`).join("")}</div>
+          <div class="plside">${poster.policyRightLogos.map(l => `<img src="${l}">`).join("")}</div>
+        </div>
+        <div class="poster-policy-bullets">
+          <div class="col">${bulletLines(poster.policyLeftItems).map(t => `<div>– ${esc(t)}</div>`).join("")}</div>
+          <div class="col right">${bulletLines(poster.policyRightItems).map(t => `<div>${esc(t)} –</div>`).join("")}</div>
+        </div>
+      </div>`;
+  } else if (poster.template === "quote"){
+    html = `<div class="poster-quote" style="width:${poster.width}px">
+        <div class="poster-quote-top">
+          ${poster.quotePhoto ? `<img src="${poster.quotePhoto}">` : ""}
+          <span class="pmark">“</span>
+          ${poster.quoteLogo ? `<img class="plogo" src="${poster.quoteLogo}">` : ""}
+        </div>
+        <div class="poster-quote-bottom" style="background:${esc(poster.quoteBg)}">
+          <h2>${esc(poster.quoteHeadline)}</h2>
+          <p>${esc(poster.quoteSub)}</p>
+        </div>
+      </div>`;
+  } else {
+    html = `<div class="poster-attack" style="width:${poster.width}px">
+        ${poster.attackBg ? `<img class="pbg" src="${poster.attackBg}">` : ""}
+        <div class="shade"></div>
+        <div class="poster-attack-body">
+          <span class="poster-tag">${esc(poster.attackTag)}</span>
+          <h2>${esc(poster.attackHeadline)}</h2>
+        </div>
+        <div class="poster-auth">${esc(poster.attackAuth)}</div>
+      </div>`;
+  }
+  root.innerHTML = html;
+}
+const POSTER_TAB_LABELS = { attack: "Attack ad content", split: "Split comparison content", policy: "Policy comparison content", quote: "Quote / rally content" };
+function switchToTab(container, label){
+  const btn = $$(".tab-btn", container).find(b => b.textContent.trim() === label);
+  if (btn) btn.click();
+}
+function renderPosterEditorAll(){
+  $("#pTemplate").value = poster.template;
+  $("#pAttackTag").value = poster.attackTag;
+  $("#pAttackHeadline").value = poster.attackHeadline;
+  $("#pAttackBgBtn").style.backgroundImage = poster.attackBg ? `url('${poster.attackBg}')` : "none";
+  $("#pAttackAuth").value = poster.attackAuth;
+  $("#pSplitLeftName").value = poster.splitLeftName;
+  $("#pSplitLeftColor").value = normHex(poster.splitLeftColor) || "#C8102E";
+  $("#pSplitLeftPhotoBtn").style.backgroundImage = poster.splitLeftPhoto ? `url('${poster.splitLeftPhoto}')` : "none";
+  $("#pSplitLeftItems").value = poster.splitLeftItems;
+  $("#pSplitRightName").value = poster.splitRightName;
+  $("#pSplitRightColor").value = normHex(poster.splitRightColor) || "#1B2A4A";
+  $("#pSplitRightPhotoBtn").style.backgroundImage = poster.splitRightPhoto ? `url('${poster.splitRightPhoto}')` : "none";
+  $("#pSplitRightItems").value = poster.splitRightItems;
+  $("#pSplitAuth").value = poster.splitAuth;
+  $("#pPolicyLeftPhotoBtn").style.backgroundImage = poster.policyLeftPhoto ? `url('${poster.policyLeftPhoto}')` : "none";
+  $("#pPolicyRightPhotoBtn").style.backgroundImage = poster.policyRightPhoto ? `url('${poster.policyRightPhoto}')` : "none";
+  $("#pPolicyLeftItems").value = poster.policyLeftItems;
+  $("#pPolicyRightItems").value = poster.policyRightItems;
+  renderPosterLogoRow("pPolicyLeftLogos", poster.policyLeftLogos);
+  renderPosterLogoRow("pPolicyRightLogos", poster.policyRightLogos);
+  $("#pQuotePhotoBtn").style.backgroundImage = poster.quotePhoto ? `url('${poster.quotePhoto}')` : "none";
+  $("#pQuoteLogoBtn").style.backgroundImage = poster.quoteLogo ? `url('${poster.quoteLogo}')` : "none";
+  $("#pQuoteBg").value = normHex(poster.quoteBg) || "#C8102E";
+  $("#pQuoteHeadline").value = poster.quoteHeadline;
+  $("#pQuoteSub").value = poster.quoteSub;
+  $("#pWidth").value = poster.width;
+  renderPosterPreview();
+  savePoster();
+}
+$("#pTemplate").addEventListener("change", () => {
+  poster.template = $("#pTemplate").value;
+  renderPosterEditorAll();
+  switchToTab($("#posterEditor"), POSTER_TAB_LABELS[poster.template]);
+});
+[["pAttackTag","attackTag"],["pAttackHeadline","attackHeadline"],["pAttackAuth","attackAuth"],["pSplitLeftName","splitLeftName"],["pSplitLeftItems","splitLeftItems"],["pSplitRightName","splitRightName"],["pSplitRightItems","splitRightItems"],["pSplitAuth","splitAuth"],["pPolicyLeftItems","policyLeftItems"],["pPolicyRightItems","policyRightItems"],["pQuoteHeadline","quoteHeadline"],["pQuoteSub","quoteSub"]].forEach(([id, field]) => {
+  $("#" + id).addEventListener("input", () => { poster[field] = $("#" + id).value; renderPosterPreview(); savePoster(); });
+});
+$("#pWidth").addEventListener("input", () => { poster.width = clamp(num($("#pWidth").value) || 340, 260, 480); renderPosterPreview(); savePoster(); });
+[["pSplitLeftColor","splitLeftColor"],["pSplitRightColor","splitRightColor"],["pQuoteBg","quoteBg"]].forEach(([id, field]) => {
+  $("#" + id).addEventListener("input", () => { poster[field] = $("#" + id).value; renderPosterPreview(); savePoster(); });
+});
+$("#pAttackBgBtn").addEventListener("click", () => openToolFile({ max: 1000, addToLib: false, set: s => { poster.attackBg = s; $("#pAttackBgBtn").style.backgroundImage = `url('${s}')`; renderPosterPreview(); savePoster(); } }));
+$("#pSplitLeftPhotoBtn").addEventListener("click", () => openToolFile({ max: 500, addToLib: false, set: s => { poster.splitLeftPhoto = s; $("#pSplitLeftPhotoBtn").style.backgroundImage = `url('${s}')`; renderPosterPreview(); savePoster(); } }));
+$("#pSplitRightPhotoBtn").addEventListener("click", () => openToolFile({ max: 500, addToLib: false, set: s => { poster.splitRightPhoto = s; $("#pSplitRightPhotoBtn").style.backgroundImage = `url('${s}')`; renderPosterPreview(); savePoster(); } }));
+$("#pPolicyLeftPhotoBtn").addEventListener("click", () => openToolFile({ max: 900, addToLib: false, set: s => { poster.policyLeftPhoto = s; $("#pPolicyLeftPhotoBtn").style.backgroundImage = `url('${s}')`; renderPosterPreview(); savePoster(); } }));
+$("#pPolicyRightPhotoBtn").addEventListener("click", () => openToolFile({ max: 900, addToLib: false, set: s => { poster.policyRightPhoto = s; $("#pPolicyRightPhotoBtn").style.backgroundImage = `url('${s}')`; renderPosterPreview(); savePoster(); } }));
+$("#pQuotePhotoBtn").addEventListener("click", () => openToolFile({ max: 900, addToLib: false, set: s => { poster.quotePhoto = s; $("#pQuotePhotoBtn").style.backgroundImage = `url('${s}')`; renderPosterPreview(); savePoster(); } }));
+$("#pQuoteLogoBtn").addEventListener("click", () => openToolFile({ max: 160, libName: "Poster logo", set: s => { poster.quoteLogo = s; $("#pQuoteLogoBtn").style.backgroundImage = `url('${s}')`; renderPosterPreview(); savePoster(); } }));
+$("#pPolicyLeftLogoAdd").addEventListener("click", () => openToolFile({ max: 140, libName: "Policy logo", set: s => { poster.policyLeftLogos.push(s); renderPosterLogoRow("pPolicyLeftLogos", poster.policyLeftLogos); renderPosterPreview(); savePoster(); } }));
+$("#pPolicyRightLogoAdd").addEventListener("click", () => openToolFile({ max: 140, libName: "Policy logo", set: s => { poster.policyRightLogos.push(s); renderPosterLogoRow("pPolicyRightLogos", poster.policyRightLogos); renderPosterPreview(); savePoster(); } }));
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-plogodel]"); if (!b) return;
+  const [cid, idxs] = b.dataset.plogodel.split(":"), idx = +idxs;
+  const arr = cid === "pPolicyLeftLogos" ? poster.policyLeftLogos : poster.policyRightLogos;
+  arr.splice(idx, 1);
+  renderPosterLogoRow(cid, arr); renderPosterPreview(); savePoster();
+});
+$("#posterPng").addEventListener("click", e => exportNodePng("#posterPreview", "poster-" + poster.template, e.currentTarget));
+
+/* ---------- Election night broadcast graphics ---------- */
+const NIGHT_STORE = "desv:night:v1";
+function defaultNight(){
+  return {
+    showTally: true, showBanner: false, showTicker: true,
+    brand: "DESV NEWS", title: "Election Night",
+    parties: [
+      { abbr: "ALP", color: "#C8102E", seats: 4 },
+      { abbr: "L/NP", color: "#1C4F9C", seats: 39 },
+      { abbr: "GRN", color: "#2E7D32", seats: 7 },
+      { abbr: "ONP", color: "#F57C00", seats: 0 },
+      { abbr: "OTH", color: "#777777", seats: 0 }
+    ],
+    target: 45, remaining: 71,
+    bannerText: "COALITION WINS THE ELECTION", bannerColor: "#C8102E",
+    tickerSeat: "SAMPLE", tickerHeadline: "Incumbent retains the seat",
+    tickerCandidate: "Jordan Smith", tickerPct: "58.2", tickerCounted: "21.9",
+    tickerTag: "LIBERAL GAIN", tickerTagColor: "#1C4F9C",
+    width: 560
+  };
+}
+function loadNight(){ try{ const raw = localStorage.getItem(NIGHT_STORE); const n = raw ? JSON.parse(raw) : null; return n ? Object.assign(defaultNight(), n) : null; }catch(e){ return null; } }
+let night = loadNight() || defaultNight();
+function saveNight(){ try{ localStorage.setItem(NIGHT_STORE, JSON.stringify(night)); }catch(e){} }
+function renderNightPreview(){
+  const root = $("#nightPreview"); if (!root) return;
+  const tally = night.showTally ? `<div class="night-tally">${night.parties.map(p => `<div class="cell"><b style="color:${esc(p.color)}">${esc(p.abbr)}</b><span>${num(p.seats)}</span></div>`).join("")}<div class="cell target"><b>TARGET</b><span>${num(night.target)}</span></div></div>` : "";
+  const banner = night.showBanner ? `<div class="night-banner" style="background:${esc(night.bannerColor)}">${esc(night.bannerText)}</div>` : "";
+  const ticker = night.showTicker ? `<div class="night-ticker">
+      <div class="seat">${esc(night.tickerSeat)}</div>
+      <div class="mid"><div class="headline">${esc(night.tickerHeadline)}</div><div class="sub">${num(night.remaining)} seats remaining &middot; ${esc(night.tickerCounted)}% counted</div></div>
+      <div class="result"><span class="tag" style="background:${esc(night.tickerTagColor)}">${esc(night.tickerTag)}</span><div class="pct">${esc(night.tickerCandidate)} ${esc(night.tickerPct)}%</div></div>
+    </div>` : "";
+  root.innerHTML = `<div class="night-screen" style="width:${night.width}px">
+      <div class="night-topbar"><span class="brand">${esc(night.brand)}</span><span class="title">${esc(night.title)}</span></div>
+      <div class="night-lower">${banner}${tally}${ticker}</div>
+    </div>`;
+}
+function nightPartyRowHTML(p, i){
+  return `<div style="display:flex;gap:8px;align-items:center;border:1px solid var(--line);border-radius:9px;padding:8px;background:var(--field)" data-nidx="${i}">
+    <input type="text" data-nf="abbr" value="${esc(p.abbr)}" style="width:72px" placeholder="ALP">
+    <input type="color" data-nf="color" value="${esc(normHex(p.color) || "#888888")}">
+    <input type="number" data-nf="seats" value="${num(p.seats)}" style="width:70px">
+    <div class="spacer"></div>
+    <button type="button" class="btn icon small danger" data-nact="del">✕</button>
+  </div>`;
+}
+function renderNightEditorAll(){
+  $("#nShowTally").checked = night.showTally;
+  $("#nShowBanner").checked = night.showBanner;
+  $("#nShowTicker").checked = night.showTicker;
+  $("#nBrand").value = night.brand;
+  $("#nTitle").value = night.title;
+  $("#nPartyList").innerHTML = night.parties.map((p, i) => nightPartyRowHTML(p, i)).join("");
+  $("#nTarget").value = night.target;
+  $("#nRemaining").value = night.remaining;
+  $("#nBannerText").value = night.bannerText;
+  $("#nBannerColor").value = normHex(night.bannerColor) || "#C8102E";
+  $("#nTickerSeat").value = night.tickerSeat;
+  $("#nTickerTag").value = night.tickerTag;
+  $("#nTickerHeadline").value = night.tickerHeadline;
+  $("#nTickerCandidate").value = night.tickerCandidate;
+  $("#nTickerPct").value = night.tickerPct;
+  $("#nTickerCounted").value = night.tickerCounted;
+  $("#nTickerTagColor").value = normHex(night.tickerTagColor) || "#1C4F9C";
+  $("#nWidth").value = night.width;
+  renderNightPreview();
+  saveNight();
+}
+["nShowTally","nShowBanner","nShowTicker"].forEach(id => {
+  $("#" + id).addEventListener("change", () => {
+    const map = { nShowTally: "showTally", nShowBanner: "showBanner", nShowTicker: "showTicker" };
+    night[map[id]] = $("#" + id).checked;
+    renderNightPreview(); saveNight();
+  });
+});
+[["nBrand","brand"],["nTitle","title"],["nBannerText","bannerText"],["nTickerSeat","tickerSeat"],["nTickerTag","tickerTag"],["nTickerHeadline","tickerHeadline"],["nTickerCandidate","tickerCandidate"],["nTickerPct","tickerPct"],["nTickerCounted","tickerCounted"]].forEach(([id, field]) => {
+  $("#" + id).addEventListener("input", () => { night[field] = $("#" + id).value; renderNightPreview(); saveNight(); });
+});
+$("#nBannerColor").addEventListener("input", () => { night.bannerColor = $("#nBannerColor").value; renderNightPreview(); saveNight(); });
+$("#nTickerTagColor").addEventListener("input", () => { night.tickerTagColor = $("#nTickerTagColor").value; renderNightPreview(); saveNight(); });
+$("#nTarget").addEventListener("input", () => { night.target = num($("#nTarget").value); renderNightPreview(); saveNight(); });
+$("#nRemaining").addEventListener("input", () => { night.remaining = num($("#nRemaining").value); renderNightPreview(); saveNight(); });
+$("#nWidth").addEventListener("input", () => { night.width = clamp(num($("#nWidth").value) || 560, 420, 760); renderNightPreview(); saveNight(); });
+$("#nAddParty").addEventListener("click", () => { night.parties.push({ abbr: "NEW", color: "#888888", seats: 0 }); renderNightEditorAll(); });
+$("#nPartyList").addEventListener("input", e => {
+  const row = e.target.closest("[data-nidx]"); if (!row) return;
+  const p = night.parties[+row.dataset.nidx]; if (!p) return;
+  const f = e.target.dataset.nf; if (!f) return;
+  p[f] = f === "seats" ? num(e.target.value) : e.target.value;
+  renderNightPreview(); saveNight();
+});
+$("#nPartyList").addEventListener("click", e => {
+  const b = e.target.closest("[data-nact=del]"); if (!b) return;
+  const row = e.target.closest("[data-nidx]"); if (!row) return;
+  if (night.parties.length > 1) night.parties.splice(+row.dataset.nidx, 1); else { toast("Keep at least one party."); return; }
+  renderNightEditorAll();
+});
+$("#nightLoadParties").addEventListener("click", () => {
+  if (!state.parties.length){ toast("Your Election Graphic Maker has no parties yet."); return; }
+  night.parties = state.parties.slice(0, 7).map(p => ({ abbr: p.abbr, color: normHex(p.color) || "#888888", seats: Math.round(num(p.seats)) }));
+  renderNightEditorAll();
+  toast("Loaded parties from your graphic");
+});
+$("#nightPng").addEventListener("click", e => exportNodePng("#nightPreview", "election-night", e.currentTarget));
+
+tabifyAccordion($("#ballotEditor"), { sticky: true });
+tabifyAccordion($("#posterEditor"), { sticky: true });
+tabifyAccordion($("#nightEditor"), { sticky: true });
+renderBallotEditorAll();
+renderPosterEditorAll();
+renderNightEditorAll();
 
 updateMobileZoom();
 renderAll();
